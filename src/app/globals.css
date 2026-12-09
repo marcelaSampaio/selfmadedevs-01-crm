@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* Paleta Ultravioleta do selfmadedevs. As cores vivem aqui, como variáveis,
+   e não num seletor de body fora das camadas: no Tailwind 4, CSS fora de
+   camada vence as classes utilitárias (o bug do build 01). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1a0b3d;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -12,15 +15,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  input,
+  select {
+    color: var(--foreground);
+  }
 }
